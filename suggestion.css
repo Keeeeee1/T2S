@@ -1,0 +1,63 @@
+/**
+ * サジェスト表示のスタイル定義
+ */
+ .text-suggestions-container {
+    position: absolute;
+    z-index: 9999;
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    max-height: 300px;
+    overflow-y: auto;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+    font-size: 12px; /* フォントサイズを小さく */
+    width: 250px; /* 固定幅 */
+  }
+  
+  .suggestion-header {
+    padding: 4px 8px; /* パディングを減らす */
+    background-color: #f5f5f5;
+    border-bottom: 1px solid #ddd;
+    font-weight: 500;
+    color: #555;
+    font-size: 11px; /* ヘッダーのフォントサイズを小さく */
+  }
+  
+  .suggestion-item {
+    padding: 6px 8px; /* パディングを減らす */
+    cursor: pointer;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .suggestion-item:last-child {
+    border-bottom: none;
+  }
+  
+  .suggestion-item:hover, .suggestion-item.selected {
+    background-color: #f0f5ff;
+  }
+  
+  .suggestion-title {
+    font-weight: bold;
+    margin-right: 6px;
+    font-size: 12px; /* タイトルのフォントサイズを少し大きく */
+  }
+  
+  .suggestion-content {
+    margin-top: 2px; /* マージンを減らす */
+    color: #666;
+    font-size: 11px; /* コンテンツのフォントサイズを小さく */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  
+  .suggestion-no-items {
+    padding: 8px; /* パディングを減らす */
+    color: #999;
+    text-align: center;
+    font-size: 11px; /* フォントサイズを小さく */
+  }

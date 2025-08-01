@@ -1,0 +1,62 @@
+{
+    "manifest_version": 3,
+    "name": "Text Shortcuts & Suggestions",
+    "version": "1.0",
+    "description": "入力欄に定型文をペーストするショートカットとサジェスト機能を提供します",
+    "permissions": [
+      "storage", 
+      "clipboardWrite", 
+      "activeTab", 
+      "scripting", 
+      "tabs"
+    ],
+    "host_permissions": ["<all_urls>"],
+    "web_accessible_resources": [
+      {
+        "resources": ["suggestion.css"],
+        "matches": ["<all_urls>"]
+      }
+    ],
+    "action": {
+      "default_popup": "popup.html"
+    },
+    "background": {
+      "service_worker": "background.js",
+      "type": "module"
+    },
+    "content_scripts": [
+      {
+        "matches": ["http://*/*", "https://*/*"],
+        "js": ["content.js"],
+        "css": ["suggestion.css"],
+        "run_at": "document_end",
+        "all_frames": true
+      }
+    ],
+    "commands": {
+      "copy-text-1": {
+        "suggested_key": {
+          "default": "Ctrl+1",
+          "mac": "Command+1"
+        },
+        "description": "1番目のテキストをペースト",
+        "global": true
+      },
+      "copy-text-2": {
+        "suggested_key": {
+          "default": "Ctrl+2",
+          "mac": "Command+2"
+        },
+        "description": "2番目のテキストをペースト",
+        "global": true
+      },
+      "copy-text-3": {
+        "suggested_key": {
+          "default": "Ctrl+3",
+          "mac": "Command+3"
+        },
+        "description": "3番目のテキストをペースト",
+        "global": true
+      }
+    }
+  }
